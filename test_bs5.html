@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>India Auto Insights — Sign In</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --app-bg: #f4f6fb;
+      --app-accent: #0d6efd;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #e8f0fe 0%, var(--app-bg) 48%, #eef2f7 100%);
+      min-height: 100vh;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      border: 0;
+      border-radius: 1rem;
+    }
+
+    .login-input-group .form-control {
+      text-align: left;
+      color: #495057;
+      background-color: transparent;
+      border: 1px solid #d0d7de;
+    }
+
+    .login-input-group .form-control::placeholder {
+      color: #9ca3af;
+      opacity: 1;
+    }
+
+    .login-input-group .form-control:focus {
+      background-color: transparent;
+      border-color: #86b7fe;
+      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12);
+    }
+
+    .login-input-group .btn-toggle-pw {
+      color: #6c757d;
+      background-color: transparent;
+      border: 1px solid #d0d7de;
+      border-left: 0;
+    }
+
+    .login-input-group .btn-toggle-pw:hover {
+      color: #343a40;
+      background-color: #f8f9fa;
+    }
+
+    .kpi-card {
+      border: 0;
+      border-radius: 0.875rem;
+      height: 100%;
+    }
+
+    .table-card {
+      border: 0;
+      border-radius: 0.875rem;
+      overflow: hidden;
+    }
+
+    .sortable-th {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .sortable-th:hover,
+    .sortable-th:focus-visible {
+      background-color: #e9ecef;
+      outline: none;
+    }
+
+    .sort-indicator {
+      display: inline-flex;
+      flex-direction: column;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+      opacity: 0.4;
+      line-height: 0;
+    }
+
+    .sortable-th[aria-sort="ascending"] .sort-indicator,
+    .sortable-th[aria-sort="descending"] .sort-indicator {
+      opacity: 1;
+      color: var(--app-accent);
+    }
+
+    .sortable-th[aria-sort="ascending"] .sort-down,
+    .sortable-th[aria-sort="descending"] .sort-up {
+      opacity: 0.2;
+    }
+
+    .filter-row th {
+      background-color: #f8f9fa;
+      padding: 0.45rem 0.5rem;
+      border-top: 1px solid #dee2e6;
+      font-weight: 400;
+    }
+
+    .filter-input {
+      min-width: 90px;
+      font-size: 0.8125rem;
+    }
+
+    .col-rank { min-width: 78px; }
+    .col-model { min-width: 185px; }
+    .col-brand { min-width: 135px; }
+    .col-segment { min-width: 135px; }
+    .col-fuel { min-width: 165px; }
+    .col-price { min-width: 165px; }
+    .col-sales { min-width: 145px; }
+
+    @media (max-width: 575.98px) {
+      .login-card .card-body {
+        padding: 1.5rem;
+      }
+
+      .page-heading {
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .table-responsive-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="d-flex flex-column">
+
+  <!-- ==================== SHARED PAGE HEADER ==================== -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-sm bg-white border-bottom shadow-sm">
+      <div class="container-fluid container-xl px-3 px-sm-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+          <span class="badge bg-primary rounded-3 p-2 lh-1" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M4 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M6 8a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2zM4.862 4.276 3.906 6.19a.51.51 0 0 0 .497.731c.91-.073 2.35-.17 3.597-.17s2.688.097 3.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 10.691 4H5.309a.5.5 0 0 0-.447.276"/>
+              <path d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362c1 0 1.904.596 2.298 1.515l.792 1.848c.075.175.21.319.38.404.5.25.855.715.965 1.262l.335 1.679q.05.242.049.49v.413c0 .814-.39 1.543-1 1.997V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.338c-1.292.048-2.745.088-4 .088s-2.708-.04-4-.088V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.892c-.61-.454-1-1.183-1-1.997v-.413a2.5 2.5 0 0 1 .049-.49l.335-1.68c.11-.546.465-1.012.964-1.261a.8.8 0 0 0 .381-.404l.792-1.848ZM4.82 3a1.5 1.5 0 0 0-1.379.91l-.792 1.847a1.8 1.8 0 0 1-.853.904.8.8 0 0 0-.43.564L1.03 8.904a1.5 1.5 0 0 0-.03.294v.413c0 .796.62 1.448 1.408 1.484 1.555.07 3.786.155 5.592.155s4.037-.084 5.592-.155A1.48 1.48 0 0 0 15 9.611v-.413q0-.148-.03-.294l-.335-1.68a.8.8 0 0 0-.43-.563 1.8 1.8 0 0 1-.853-.904l-.792-1.848A1.5 1.5 0 0 0 11.18 3z"/>
+            </svg>
+          </span>
+          <span>India Auto Insights</span>
+        </a>
+
+        <button id="navbarToggler" class="navbar-toggler d-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarActions" aria-controls="navbarActions" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarActions">
+          <div id="navbarUserActions" class="d-none flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 pt-2 pt-sm-0">
+            <span class="text-body-secondary small text-truncate" style="max-width: 240px;">
+              Signed in as <strong id="signedInUser" class="text-body">User</strong>
+            </span>
+            <button id="signOutBtn" type="button" class="btn btn-outline-danger btn-sm">
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== SIGN IN VIEW ==================== -->
+  <main id="loginView" class="flex-grow-1 d-flex align-items-center justify-content-center p-3 p-sm-4">
+    <div class="card shadow-lg login-card">
+      <div class="card-body p-4 p-sm-5 text-start">
+        <h1 class="h4 fw-bold mb-1">Sign In</h1>
+        <p class="text-body-secondary small mb-4">Sign in to explore India's best-selling cars (CY 2025)</p>
+
+        <div id="loginErrorAlert" class="alert alert-danger py-2 px-3 small d-none" role="alert">
+          Invalid username or password.
+        </div>
+
+        <form id="loginForm" class="needs-validation" novalidate>
+          <div class="mb-3 login-input-group">
+            <label for="usernameInput" class="visually-hidden">Username</label>
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              id="usernameInput"
+              name="username"
+              placeholder="username"
+              autocomplete="username"
+              required
+            >
+            <div class="invalid-feedback">Please enter your username.</div>
+          </div>
+
+          <div class="mb-3 login-input-group">
+            <label for="passwordInput" class="visually-hidden">Password</label>
+            <div class="input-group input-group-lg has-validation">
+              <input
+                type="password"
+                class="form-control"
+                id="passwordInput"
+                name="password"
+                placeholder="password"
+                autocomplete="current-password"
+                required
+              >
+              <button
+                class="btn btn-toggle-pw px-3"
+                type="button"
+                id="togglePasswordBtn"
+                aria-label="Show password"
+                title="Show or hide password"
+              >
+                <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                </svg>
+              </button>
+              <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-start align-items-center mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMeCheck">
+              <label class="form-check-label small text-body-secondary" for="rememberMeCheck">
+                Remember me on this device
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100 fw-semibold shadow-sm">
+            Sign in
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top">
+          <p class="text-body-secondary small mb-0">
+            Authorized users are loaded from <code>users.js</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="dashboardView" class="d-none flex-grow-1 flex-column">
+    <main id="top" class="container-fluid container-xl px-3 px-sm-4 py-4 flex-grow-1">
+      <!-- Page Header -->
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+        <div>
+          <h1 class="h3 fw-bold page-heading mb-1">Top 10 Best-Selling Cars in India</h1>
+          <p class="text-body-secondary small mb-0">
+            Calendar Year (CY) 2025 domestic wholesale figures (static reference data from Indian automotive reports).
+          </p>
+        </div>
+        <div class="text-md-end">
+          <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
+            CY 2025 Snapshot
+          </span>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="card shadow-sm kpi-card">
+            <div class="card-body p-3">
+              <div class="text-body-secondary small mb-1">Filtered Units Sold</div>
+              <div id="kpiTotalUnits" class="fs-5 fw-bold text-primary">18,97,389</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card shadow-sm kpi-card">
+            <div class="card-body p-3">
+              <div class="text-body-secondary small mb-1">#1 Best-Seller</div>
+              <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki Dzire">Maruti Dzire</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card shadow-sm kpi-card">
+            <div class="card-body p-3">
+              <div class="text-body-secondary small mb-1">Models Shown</div>
+              <div id="kpiModelCount" class="fs-5 fw-bold">10 / 10</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="card shadow-sm kpi-card">
+            <div class="card-body p-3">
+              <div class="text-body-secondary small mb-1">Top Brand (Count)</div>
+              <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki (6 of Top 10)">Maruti (6 / 10)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="card shadow-sm table-card">
+        <div class="card-header bg-white py-3 px-3 px-sm-4 border-bottom">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-5 col-lg-6">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-body-tertiary" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  id="globalSearch"
+                  class="form-control"
+                  placeholder="Search across all columns..."
+                  aria-label="Search across all columns"
+                >
+              </div>
+            </div>
+            <div class="col-12 col-md-7 col-lg-6 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+              <span class="text-body-secondary small table-responsive-hint me-auto me-md-0">
+                Swipe table horizontally &rarr;
+              </span>
+              <span id="resultsBadge" class="badge text-bg-light border">10 results</span>
+              <button id="clearFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                Clear filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" id="carsTable">
+            <thead class="table-light">
+              <tr>
+                <th scope="col" class="sortable-th col-rank" data-sort="rank" aria-sort="ascending" tabindex="0">
+                  Rank<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-model" data-sort="model" aria-sort="none" tabindex="0">
+                  Model<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-brand" data-sort="brand" aria-sort="none" tabindex="0">
+                  Brand<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-segment" data-sort="segment" aria-sort="none" tabindex="0">
+                  Segment<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-fuel" data-sort="fuel" aria-sort="none" tabindex="0">
+                  Fuel Types<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-price" data-sort="basePrice" aria-sort="none" tabindex="0">
+                  Price (Ex-Showroom)<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+                <th scope="col" class="sortable-th col-sales text-end" data-sort="sales" aria-sort="none" tabindex="0">
+                  CY 2025 Units<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                </th>
+              </tr>
+              <tr class="filter-row">
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="rank" placeholder="Filter..." aria-label="Filter by rank">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="model" placeholder="Search model..." aria-label="Filter by model">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="brand" placeholder="Search brand..." aria-label="Filter by brand">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="segment" placeholder="Search segment..." aria-label="Filter by segment">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="fuel" placeholder="Petrol, CNG..." aria-label="Filter by fuel type">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="priceText" placeholder="Search price..." aria-label="Filter by price">
+                </th>
+                <th>
+                  <input type="search" class="form-control form-control-sm filter-input" data-filter="sales" placeholder="Filter units..." aria-label="Filter by units sold">
+                </th>
+              </tr>
+            </thead>
+            <tbody id="carsTableBody"></tbody>
+            <tfoot class="table-light">
+              <tr>
+                <td colspan="6" class="small text-body-secondary">
+                  Total units for displayed models
+                </td>
+                <td id="tableTotalUnits" class="text-end fw-bold">18,97,389</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <footer class="text-start text-body-secondary small mt-4 pb-2">
+        Prices are approximate ex-showroom ranges in ₹ Lakh; sales reflect CY 2025 domestic wholesale estimates.
+      </footer>
+    </main>
+  </div>
+
+  <script src="users.js"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = 'india_auto_insights_user';
+      const ALLOWED_USERS = window.ALLOWED_USERS || {};
+
+      const CARS_DATA = [
+        { rank: 1, model: 'Maruti Suzuki Dzire', brand: 'Maruti Suzuki', segment: 'Compact Sedan', fuel: 'Petrol, CNG', basePrice: 6.79, priceText: '₹6.79L – ₹10.14L', sales: 214488 },
+        { rank: 2, model: 'Hyundai Creta', brand: 'Hyundai', segment: 'Mid-size SUV', fuel: 'Petrol, Diesel, EV', basePrice: 11.00, priceText: '₹11.00L – ₹20.30L', sales: 201122 },
+        { rank: 3, model: 'Tata Nexon', brand: 'Tata', segment: 'Compact SUV', fuel: 'Petrol, Diesel, CNG, EV', basePrice: 8.00, priceText: '₹8.00L – ₹15.80L', sales: 200561 },
+        { rank: 4, model: 'Maruti Suzuki WagonR', brand: 'Maruti Suzuki', segment: 'Hatchback', fuel: 'Petrol, CNG', basePrice: 5.50, priceText: '₹5.50L – ₹7.30L', sales: 194238 },
+        { rank: 5, model: 'Maruti Suzuki Ertiga', brand: 'Maruti Suzuki', segment: 'MUV / MPV', fuel: 'Petrol, CNG', basePrice: 8.70, priceText: '₹8.70L – ₹13.00L', sales: 192025 },
+        { rank: 6, model: 'Maruti Suzuki Swift', brand: 'Maruti Suzuki', segment: 'Hatchback', fuel: 'Petrol, CNG', basePrice: 6.00, priceText: '₹6.00L – ₹9.20L', sales: 189261 },
+        { rank: 7, model: 'Maruti Suzuki Fronx', brand: 'Maruti Suzuki', segment: 'Compact SUV', fuel: 'Petrol, CNG', basePrice: 6.95, priceText: '₹6.95L – ₹11.92L', sales: 179894 },
+        { rank: 8, model: 'Mahindra Scorpio (N & Classic)', brand: 'Mahindra', segment: 'Mid-size SUV', fuel: 'Diesel, Petrol', basePrice: 13.60, priceText: '₹13.60L – ₹24.50L', sales: 176988 },
+        { rank: 9, model: 'Maruti Suzuki Brezza', brand: 'Maruti Suzuki', segment: 'Compact SUV', fuel: 'Petrol, CNG', basePrice: 8.30, priceText: '₹8.30L – ₹14.10L', sales: 175310 },
+        { rank: 10, model: 'Tata Punch', brand: 'Tata', segment: 'Micro SUV', fuel: 'Petrol, CNG, EV', basePrice: 6.00, priceText: '₹6.00L – ₹10.20L', sales: 173502 }
+      ];
+
+      const SEGMENT_BADGE_MAP = {
+        'Compact Sedan': 'bg-info-subtle text-info-emphasis border-info-subtle',
+        'Mid-size SUV': 'bg-primary-subtle text-primary-emphasis border-primary-subtle',
+        'Compact SUV': 'bg-success-subtle text-success-emphasis border-success-subtle',
+        'Micro SUV': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
+        'Hatchback': 'bg-secondary-subtle text-secondary-emphasis border-secondary-subtle',
+        'MUV / MPV': 'bg-dark-subtle text-dark-emphasis border-dark-subtle'
+      };
+
+      const state = {
+        sortKey: 'rank',
+        sortDir: 'asc',
+        globalQuery: '',
+        columnFilters: {
+          rank: '',
+          model: '',
+          brand: '',
+          segment: '',
+          fuel: '',
+          priceText: '',
+          sales: ''
+        }
+      };
+
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const loginErrorAlert = document.getElementById('loginErrorAlert');
+      const usernameInput = document.getElementById('usernameInput');
+      const passwordInput = document.getElementById('passwordInput');
+      const rememberMeCheck = document.getElementById('rememberMeCheck');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const navbarToggler = document.getElementById('navbarToggler');
+      const navbarUserActions = document.getElementById('navbarUserActions');
+      const signedInUserEl = document.getElementById('signedInUser');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      const globalSearch = document.getElementById('globalSearch');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      const resultsBadge = document.getElementById('resultsBadge');
+      const kpiTotalUnits = document.getElementById('kpiTotalUnits');
+      const kpiModelCount = document.getElementById('kpiModelCount');
+      const tableTotalUnits = document.getElementById('tableTotalUnits');
+      const tableBody = document.getElementById('carsTableBody');
+      const sortableHeaders = document.querySelectorAll('.sortable-th');
+      const filterInputs = document.querySelectorAll('.filter-input');
+
+      const formatINRNumber = (num) => new Intl.NumberFormat('en-IN').format(num);
+
+      const escapeHtml = (value) =>
+        String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      const EYE_ICON_PATH = `
+        <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+        <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>`;
+      const EYE_SLASH_ICON_PATH = `
+        <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
+        <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
+        <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>`;
+      const eyeIcon = document.getElementById('eyeIcon');
+
+      function showDashboard(username) {
+        signedInUserEl.textContent = username;
+        document.title = 'India Auto Insights — Top Selling Cars';
+        loginErrorAlert.classList.add('d-none');
+        navbarToggler.classList.remove('d-none');
+        navbarUserActions.classList.remove('d-none');
+        navbarUserActions.classList.add('d-flex');
+        loginView.classList.remove('d-flex');
+        loginView.classList.add('d-none');
+        dashboardView.classList.remove('d-none');
+        dashboardView.classList.add('d-flex');
+        renderTable();
+      }
+
+      function showLogin() {
+        document.title = 'India Auto Insights — Sign In';
+        navbarToggler.classList.add('d-none');
+        navbarUserActions.classList.remove('d-flex');
+        navbarUserActions.classList.add('d-none');
+        dashboardView.classList.remove('d-flex');
+        dashboardView.classList.add('d-none');
+        loginView.classList.remove('d-none');
+        loginView.classList.add('d-flex');
+        passwordInput.value = '';
+        passwordInput.type = 'password';
+        eyeIcon.innerHTML = EYE_ICON_PATH;
+        togglePasswordBtn.setAttribute('aria-label', 'Show password');
+        loginErrorAlert.classList.add('d-none');
+        loginForm.classList.remove('was-validated');
+      }
+
+      function getFilteredAndSortedCars() {
+        const globalTerm = state.globalQuery.trim().toLowerCase();
+
+        const filtered = CARS_DATA.filter((car) => {
+          if (globalTerm) {
+            const haystack = [
+              car.rank,
+              car.model,
+              car.brand,
+              car.segment,
+              car.fuel,
+              car.priceText,
+              car.sales,
+              formatINRNumber(car.sales)
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!haystack.includes(globalTerm)) {
+              return false;
+            }
+          }
+
+          for (const [key, rawQuery] of Object.entries(state.columnFilters)) {
+            const query = rawQuery.trim().toLowerCase();
+            if (!query) continue;
+
+            if (key === 'sales') {
+              const rawSales = String(car.sales);
+              const formattedSales = formatINRNumber(car.sales).toLowerCase();
+              const normalizedQuery = query.replace(/,/g, '');
+              if (!rawSales.includes(normalizedQuery) && !formattedSales.includes(query)) {
+                return false;
+              }
+            } else {
+              const value = String(car[key]).toLowerCase();
+              if (!value.includes(query)) {
+                return false;
+              }
+            }
+          }
+
+          return true;
+        });
+
+        const { sortKey, sortDir } = state;
+        const multiplier = sortDir === 'asc' ? 1 : -1;
+
+        filtered.sort((a, b) => {
+          const valA = a[sortKey];
+          const valB = b[sortKey];
+
+          if (typeof valA === 'number' && typeof valB === 'number') {
+            return (valA - valB) * multiplier;
+          }
+          return String(valA).localeCompare(String(valB), 'en', { sensitivity: 'base' }) * multiplier;
+        });
+
+        return filtered;
+      }
+
+      function updateSortHeaderUI() {
+        sortableHeaders.forEach((th) => {
+          if (th.dataset.sort === state.sortKey) {
+            th.setAttribute('aria-sort', state.sortDir === 'asc' ? 'ascending' : 'descending');
+          } else {
+            th.setAttribute('aria-sort', 'none');
+          }
+        });
+      }
+
+      function renderTable() {
+        updateSortHeaderUI();
+        const rows = getFilteredAndSortedCars();
+        const totalUnits = rows.reduce((sum, car) => sum + car.sales, 0);
+
+        resultsBadge.textContent = `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`;
+        kpiTotalUnits.textContent = formatINRNumber(totalUnits);
+        kpiModelCount.textContent = `${rows.length} / ${CARS_DATA.length}`;
+        tableTotalUnits.textContent = formatINRNumber(totalUnits);
+
+        if (rows.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center py-5 text-body-secondary">
+                <div class="fw-semibold mb-1">No matching cars found</div>
+                <div class="small mb-3">Try adjusting or clearing your column or global search filters.</div>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="emptyResetBtn">Clear all filters</button>
+              </td>
+            </tr>
+          `;
+          const emptyResetBtn = document.getElementById('emptyResetBtn');
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener('click', clearAllFilters);
+          }
+          return;
+        }
+
+        tableBody.innerHTML = rows
+          .map((car) => {
+            const badgeClass = SEGMENT_BADGE_MAP[car.segment] || 'bg-light text-dark border-secondary-subtle';
+            return `
+              <tr>
+                <td class="fw-semibold text-body-secondary">#${car.rank}</td>
+                <td class="fw-semibold">${escapeHtml(car.model)}</td>
+                <td>${escapeHtml(car.brand)}</td>
+                <td><span class="badge border fw-medium ${badgeClass}">${escapeHtml(car.segment)}</span></td>
+                <td class="small">${escapeHtml(car.fuel)}</td>
+                <td class="text-nowrap">${escapeHtml(car.priceText)}</td>
+                <td class="text-end fw-semibold text-nowrap">${formatINRNumber(car.sales)}</td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      function clearAllFilters() {
+        state.globalQuery = '';
+        globalSearch.value = '';
+        filterInputs.forEach((input) => {
+          input.value = '';
+          state.columnFilters[input.dataset.filter] = '';
+        });
+        renderTable();
+      }
+
+      function handleSort(key) {
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = key === 'sales' ? 'desc' : 'asc';
+        }
+        renderTable();
+      }
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        eyeIcon.innerHTML = isPassword ? EYE_SLASH_ICON_PATH : EYE_ICON_PATH;
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+
+      loginForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const user = usernameInput.value.trim();
+        const password = passwordInput.value;
+        usernameInput.setCustomValidity(user ? '' : 'Required');
+
+        if (!loginForm.checkValidity()) {
+          loginErrorAlert.classList.add('d-none');
+          loginForm.classList.add('was-validated');
+          return;
+        }
+
+        const isValidUser =
+          Object.prototype.hasOwnProperty.call(ALLOWED_USERS, user) &&
+          ALLOWED_USERS[user] === password;
+
+        if (!isValidUser) {
+          loginErrorAlert.textContent =
+            Object.keys(ALLOWED_USERS).length === 0
+              ? 'Could not load users.js. Make sure it is in the same folder.'
+              : 'Invalid username or password.';
+          loginErrorAlert.classList.remove('d-none');
+          passwordInput.value = '';
+          passwordInput.focus();
+          return;
+        }
+
+        loginErrorAlert.classList.add('d-none');
+
+        if (rememberMeCheck.checked) {
+          localStorage.setItem(STORAGE_KEY, user);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          sessionStorage.setItem(STORAGE_KEY, user);
+        }
+
+        showDashboard(user);
+      });
+
+      usernameInput.addEventListener('input', () => {
+        usernameInput.setCustomValidity('');
+        loginErrorAlert.classList.add('d-none');
+      });
+
+      passwordInput.addEventListener('input', () => {
+        loginErrorAlert.classList.add('d-none');
+      });
+
+      signOutBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
+        clearAllFilters();
+        showLogin();
+      });
+
+      globalSearch.addEventListener('input', (event) => {
+        state.globalQuery = event.target.value;
+        renderTable();
+      });
+
+      filterInputs.forEach((input) => {
+        input.addEventListener('input', (event) => {
+          const key = event.target.dataset.filter;
+          state.columnFilters[key] = event.target.value;
+          renderTable();
+        });
+      });
+
+      clearFiltersBtn.addEventListener('click', clearAllFilters);
+
+      sortableHeaders.forEach((th) => {
+        th.addEventListener('click', () => handleSort(th.dataset.sort));
+        th.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            handleSort(th.dataset.sort);
+          }
+        });
+      });
+
+      const savedUser = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+      if (savedUser && Object.prototype.hasOwnProperty.call(ALLOWED_USERS, savedUser)) {
+        showDashboard(savedUser);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>
