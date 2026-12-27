@@ -448,6 +448,7 @@
       const loginView = document.getElementById('loginView');
       const dashboardView = document.getElementById('dashboardView');
       const loginForm = document.getElementById('loginForm');
+      const loginSubmitBtn = loginForm.querySelector('button[type="submit"]');
       const loginErrorAlert = document.getElementById('loginErrorAlert');
       const usernameInput = document.getElementById('usernameInput');
       const passwordInput = document.getElementById('passwordInput');
@@ -660,7 +661,64 @@
         togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
       });
 
-      loginForm.addEventListener('submit', (event) => {
+      function hexToBytes(hex) {
+        const bytes = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < hex.length; i += 2) {
+          bytes[i / 2] = parseInt(hex.slice(i, i + 2), 16);
+        }
+        return bytes;
+      }
+
+      function bytesToHex(bytes) {
+        return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function timingSafeEqual(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) {
+          return false;
+        }
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) {
+          diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        }
+        return diff === 0;
+      }
+
+      async function derivePasswordHash(password, saltHex, iterations) {
+        const encoder = new TextEncoder();
+        const keyMaterial = await window.crypto.subtle.importKey(
+          'raw',
+          encoder.encode(password),
+          'PBKDF2',
+          false,
+          ['deriveBits']
+        );
+        const derivedBits = await window.crypto.subtle.deriveBits(
+          {
+            name: 'PBKDF2',
+            salt: hexToBytes(saltHex),
+            iterations,
+            hash: 'SHA-256'
+          },
+          keyMaterial,
+          256
+        );
+        return bytesToHex(new Uint8Array(derivedBits));
+      }
+
+      async function verifyCredentials(username, password) {
+        if (!Object.prototype.hasOwnProperty.call(ALLOWED_USERS, username)) {
+          return false;
+        }
+        const record = ALLOWED_USERS[username];
+        if (!record || typeof record.salt !== 'string' || typeof record.hash !== 'string' || !record.iterations) {
+          return false;
+        }
+        const computedHash = await derivePasswordHash(password, record.salt, record.iterations);
+        return timingSafeEqual(computedHash, record.hash);
+      }
+
+      loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         event.stopPropagation();
 
@@ -674,15 +732,36 @@
           return;
         }
 
-        const isValidUser =
-          Object.prototype.hasOwnProperty.call(ALLOWED_USERS, user) &&
-          ALLOWED_USERS[user] === password;
+        if (Object.keys(ALLOWED_USERS).length === 0) {
+          loginErrorAlert.textContent = 'Could not load users.js. Make sure it is in the same folder.';
+          loginErrorAlert.classList.remove('d-none');
+          return;
+        }
+
+        if (!(window.crypto && window.crypto.subtle)) {
+          loginErrorAlert.textContent = 'Password verification requires Web Crypto API (use https://, http://localhost, or a supported browser).';
+          loginErrorAlert.classList.remove('d-none');
+          return;
+        }
+
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Signing in...';
+
+        let isValidUser = false;
+        try {
+          isValidUser = await verifyCredentials(user, password);
+        } catch (err) {
+          loginErrorAlert.textContent = 'Unable to verify credentials in this browser context.';
+          loginErrorAlert.classList.remove('d-none');
+          passwordInput.value = '';
+          return;
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Sign in';
+        }
 
         if (!isValidUser) {
-          loginErrorAlert.textContent =
-            Object.keys(ALLOWED_USERS).length === 0
-              ? 'Could not load users.js. Make sure it is in the same folder.'
-              : 'Invalid username or password.';
+          loginErrorAlert.textContent = 'Invalid username or password.';
           loginErrorAlert.classList.remove('d-none');
           passwordInput.value = '';
           passwordInput.focus();
