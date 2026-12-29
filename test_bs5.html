@@ -114,10 +114,52 @@
     .col-rank { min-width: 78px; }
     .col-model { min-width: 185px; }
     .col-brand { min-width: 135px; }
-    .col-segment { min-width: 135px; }
+    .col-segment { min-width: 145px; }
     .col-fuel { min-width: 165px; }
+    .col-engine { min-width: 175px; }
     .col-price { min-width: 165px; }
     .col-sales { min-width: 145px; }
+
+    .vehicle-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.65rem;
+    }
+
+    .vehicle-switcher .switcher-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 0;
+      border-radius: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      background-color: transparent;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .vehicle-switcher .switcher-btn:hover {
+      color: #0f172a;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .vehicle-switcher .switcher-btn.active {
+      color: var(--app-accent);
+      background-color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .vehicle-switcher .switcher-btn:focus-visible {
+      outline: 2px solid var(--app-accent);
+      outline-offset: 1px;
+    }
 
     @media (max-width: 575.98px) {
       .login-card .card-body {
@@ -126,6 +168,15 @@
 
       .page-heading {
         font-size: 1.25rem;
+      }
+
+      .vehicle-switcher {
+        width: 100%;
+      }
+
+      .vehicle-switcher .switcher-btn {
+        flex: 1 1 0;
+        justify-content: center;
       }
     }
 
@@ -157,6 +208,41 @@
         </button>
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarActions">
+          <div id="navbarVehicleSwitcher" class="vehicle-switcher d-none my-2 my-sm-0 ms-sm-4 me-sm-auto" role="tablist" aria-label="Vehicle category">
+            <button
+              type="button"
+              id="switchCarsBtn"
+              class="switcher-btn active"
+              role="tab"
+              data-category="cars"
+              aria-selected="true"
+              aria-controls="carsSection"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M6 8a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2zM4.862 4.276 3.906 6.19a.51.51 0 0 0 .497.731c.91-.073 2.35-.17 3.597-.17s2.688.097 3.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 10.691 4H5.309a.5.5 0 0 0-.447.276"/>
+                <path d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362c1 0 1.904.596 2.298 1.515l.792 1.848c.075.175.21.319.38.404.5.25.855.715.965 1.262l.335 1.679q.05.242.049.49v.413c0 .814-.39 1.543-1 1.997V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.338c-1.292.048-2.745.088-4 .088s-2.708-.04-4-.088V13.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.892c-.61-.454-1-1.183-1-1.997v-.413a2.5 2.5 0 0 1 .049-.49l.335-1.68c.11-.546.465-1.012.964-1.261a.8.8 0 0 0 .381-.404l.792-1.848ZM4.82 3a1.5 1.5 0 0 0-1.379.91l-.792 1.847a1.8 1.8 0 0 1-.853.904.8.8 0 0 0-.43.564L1.03 8.904a1.5 1.5 0 0 0-.03.294v.413c0 .796.62 1.448 1.408 1.484 1.555.07 3.786.155 5.592.155s4.037-.084 5.592-.155A1.48 1.48 0 0 0 15 9.611v-.413q0-.148-.03-.294l-.335-1.68a.8.8 0 0 0-.43-.563 1.8 1.8 0 0 1-.853-.904l-.792-1.848A1.5 1.5 0 0 0 11.18 3z"/>
+              </svg>
+              <span>Cars</span>
+            </button>
+            <button
+              type="button"
+              id="switchTwoWheelersBtn"
+              class="switcher-btn"
+              role="tab"
+              data-category="twoWheelers"
+              aria-selected="false"
+              aria-controls="twoWheelersSection"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="5.5" cy="17.5" r="3.5"/>
+                <circle cx="18.5" cy="17.5" r="3.5"/>
+                <path d="M15 6h2l1.5 4.5M5.5 17.5 9 11h5l2 6.5M9 11l-1.5-3H5"/>
+                <path d="M12.5 14h4"/>
+              </svg>
+              <span>2-Wheelers</span>
+            </button>
+          </div>
+
           <div id="navbarUserActions" class="d-none flex-column flex-sm-row align-items-sm-center gap-2 gap-sm-3 pt-2 pt-sm-0">
             <span class="text-body-secondary small text-truncate" style="max-width: 240px;">
               Signed in as <strong id="signedInUser" class="text-body">User</strong>
@@ -175,7 +261,7 @@
     <div class="card shadow-lg login-card">
       <div class="card-body p-4 p-sm-5 text-start">
         <h1 class="h4 fw-bold mb-1">Sign In</h1>
-        <p class="text-body-secondary small mb-4">Sign in to explore India's best-selling cars (CY 2025)</p>
+        <p class="text-body-secondary small mb-4">Sign in to explore India's best-selling cars &amp; 2-wheelers</p>
 
         <div id="loginErrorAlert" class="alert alert-danger py-2 px-3 small d-none" role="alert">
           Invalid username or password.
@@ -250,155 +336,311 @@
   <!-- ==================== DASHBOARD VIEW ==================== -->
   <div id="dashboardView" class="d-none flex-grow-1 flex-column">
     <main id="top" class="container-fluid container-xl px-3 px-sm-4 py-4 flex-grow-1">
-      <!-- Page Header -->
-      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
-        <div>
-          <h1 class="h3 fw-bold page-heading mb-1">Top 10 Best-Selling Cars in India</h1>
-          <p class="text-body-secondary small mb-0">
-            Calendar Year (CY) 2025 domestic wholesale figures (static reference data from Indian automotive reports).
-          </p>
+      <!-- Cars Section -->
+      <section id="carsSection" role="tabpanel" aria-labelledby="switchCarsBtn">
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold page-heading mb-1">Top 10 Best-Selling Cars in India</h1>
+            <p class="text-body-secondary small mb-0">
+              Calendar Year (CY) 2025 domestic wholesale figures (static reference data from Indian automotive reports).
+            </p>
+          </div>
+          <div class="text-md-end">
+            <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
+              CY 2025 Snapshot
+            </span>
+          </div>
         </div>
-        <div class="text-md-end">
-          <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2">
-            CY 2025 Snapshot
-          </span>
-        </div>
-      </div>
 
-      <!-- KPI Summary Cards -->
-      <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-          <div class="card shadow-sm kpi-card">
-            <div class="card-body p-3">
-              <div class="text-body-secondary small mb-1">Filtered Units Sold</div>
-              <div id="kpiTotalUnits" class="fs-5 fw-bold text-primary">18,97,389</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="card shadow-sm kpi-card">
-            <div class="card-body p-3">
-              <div class="text-body-secondary small mb-1">#1 Best-Seller</div>
-              <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki Dzire">Maruti Dzire</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="card shadow-sm kpi-card">
-            <div class="card-body p-3">
-              <div class="text-body-secondary small mb-1">Models Shown</div>
-              <div id="kpiModelCount" class="fs-5 fw-bold">10 / 10</div>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="card shadow-sm kpi-card">
-            <div class="card-body p-3">
-              <div class="text-body-secondary small mb-1">Top Brand (Count)</div>
-              <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki (6 of Top 10)">Maruti (6 / 10)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Table Card -->
-      <div class="card shadow-sm table-card">
-        <div class="card-header bg-white py-3 px-3 px-sm-4 border-bottom">
-          <div class="row g-2 align-items-center">
-            <div class="col-12 col-md-5 col-lg-6">
-              <div class="input-group input-group-sm">
-                <span class="input-group-text bg-body-tertiary" aria-hidden="true">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                  </svg>
-                </span>
-                <input
-                  type="search"
-                  id="globalSearch"
-                  class="form-control"
-                  placeholder="Search across all columns..."
-                  aria-label="Search across all columns"
-                >
+        <!-- KPI Summary Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Filtered Units Sold</div>
+                <div id="kpiTotalUnits" class="fs-5 fw-bold text-primary">18,97,389</div>
               </div>
             </div>
-            <div class="col-12 col-md-7 col-lg-6 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
-              <span class="text-body-secondary small table-responsive-hint me-auto me-md-0">
-                Swipe table horizontally &rarr;
-              </span>
-              <span id="resultsBadge" class="badge text-bg-light border">10 results</span>
-              <button id="clearFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm">
-                Clear filters
-              </button>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">#1 Best-Seller</div>
+                <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki Dzire">Maruti Dzire</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Models Shown</div>
+                <div id="kpiModelCount" class="fs-5 fw-bold">10 / 10</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Top Brand (Count)</div>
+                <div class="fs-5 fw-bold text-truncate" title="Maruti Suzuki (6 of Top 10)">Maruti (6 / 10)</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0" id="carsTable">
-            <thead class="table-light">
-              <tr>
-                <th scope="col" class="sortable-th col-rank" data-sort="rank" aria-sort="ascending" tabindex="0">
-                  Rank<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-model" data-sort="model" aria-sort="none" tabindex="0">
-                  Model<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-brand" data-sort="brand" aria-sort="none" tabindex="0">
-                  Brand<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-segment" data-sort="segment" aria-sort="none" tabindex="0">
-                  Segment<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-fuel" data-sort="fuel" aria-sort="none" tabindex="0">
-                  Fuel Types<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-price" data-sort="basePrice" aria-sort="none" tabindex="0">
-                  Price (Ex-Showroom)<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-                <th scope="col" class="sortable-th col-sales text-end" data-sort="sales" aria-sort="none" tabindex="0">
-                  CY 2025 Units<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
-                </th>
-              </tr>
-              <tr class="filter-row">
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="rank" placeholder="Filter..." aria-label="Filter by rank">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="model" placeholder="Search model..." aria-label="Filter by model">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="brand" placeholder="Search brand..." aria-label="Filter by brand">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="segment" placeholder="Search segment..." aria-label="Filter by segment">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="fuel" placeholder="Petrol, CNG..." aria-label="Filter by fuel type">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="priceText" placeholder="Search price..." aria-label="Filter by price">
-                </th>
-                <th>
-                  <input type="search" class="form-control form-control-sm filter-input" data-filter="sales" placeholder="Filter units..." aria-label="Filter by units sold">
-                </th>
-              </tr>
-            </thead>
-            <tbody id="carsTableBody"></tbody>
-            <tfoot class="table-light">
-              <tr>
-                <td colspan="6" class="small text-body-secondary">
-                  Total units for displayed models
-                </td>
-                <td id="tableTotalUnits" class="text-end fw-bold">18,97,389</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
+        <!-- Table Card -->
+        <div class="card shadow-sm table-card">
+          <div class="card-header bg-white py-3 px-3 px-sm-4 border-bottom">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-5 col-lg-6">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-body-tertiary" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="search"
+                    id="globalSearch"
+                    class="form-control"
+                    placeholder="Search across all columns..."
+                    aria-label="Search cars across all columns"
+                  >
+                </div>
+              </div>
+              <div class="col-12 col-md-7 col-lg-6 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                <span class="text-body-secondary small table-responsive-hint me-auto me-md-0">
+                  Swipe table horizontally &rarr;
+                </span>
+                <span id="resultsBadge" class="badge text-bg-light border">10 results</span>
+                <button id="clearFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                  Clear filters
+                </button>
+              </div>
+            </div>
+          </div>
 
-      <footer class="text-start text-body-secondary small mt-4 pb-2">
-        Prices are approximate ex-showroom ranges in ₹ Lakh; sales reflect CY 2025 domestic wholesale estimates.
-      </footer>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="carsTable">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="sortable-th col-rank" data-sort="rank" aria-sort="ascending" tabindex="0">
+                    Rank<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-model" data-sort="model" aria-sort="none" tabindex="0">
+                    Model<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-brand" data-sort="brand" aria-sort="none" tabindex="0">
+                    Brand<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-segment" data-sort="segment" aria-sort="none" tabindex="0">
+                    Segment<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-fuel" data-sort="fuel" aria-sort="none" tabindex="0">
+                    Fuel Types<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-price" data-sort="basePrice" aria-sort="none" tabindex="0">
+                    Price (Ex-Showroom)<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-sales text-end" data-sort="sales" aria-sort="none" tabindex="0">
+                    CY 2025 Units<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                </tr>
+                <tr class="filter-row">
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="rank" placeholder="Filter..." aria-label="Filter cars by rank">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="model" placeholder="Search model..." aria-label="Filter cars by model">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="brand" placeholder="Search brand..." aria-label="Filter cars by brand">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="segment" placeholder="Search segment..." aria-label="Filter cars by segment">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="fuel" placeholder="Petrol, CNG..." aria-label="Filter cars by fuel type">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="priceText" placeholder="Search price..." aria-label="Filter cars by price">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="sales" placeholder="Filter units..." aria-label="Filter cars by units sold">
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="carsTableBody"></tbody>
+              <tfoot class="table-light">
+                <tr>
+                  <td colspan="6" class="small text-body-secondary">
+                    Total units for displayed models
+                  </td>
+                  <td id="tableTotalUnits" class="text-end fw-bold">18,97,389</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <footer class="text-start text-body-secondary small mt-4 pb-2">
+          Prices are approximate ex-showroom ranges in ₹ Lakh; sales reflect CY 2025 domestic wholesale estimates.
+        </footer>
+      </section>
+
+      <!-- 2-Wheelers Section -->
+      <section id="twoWheelersSection" class="d-none" role="tabpanel" aria-labelledby="switchTwoWheelersBtn">
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold page-heading mb-1">Top 10 Best-Selling 2-Wheelers in India</h1>
+            <p class="text-body-secondary small mb-0">
+              Financial Year (FY) 2025 domestic wholesale figures (static reference data from Indian automotive reports).
+            </p>
+          </div>
+          <div class="text-md-end">
+            <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-3 py-2">
+              FY 2025 Snapshot
+            </span>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Filtered Units Sold</div>
+                <div id="twoWTotalUnits" class="fs-5 fw-bold text-primary">1,33,28,817</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">#1 Best-Seller</div>
+                <div class="fs-5 fw-bold text-truncate" title="Hero Splendor">Hero Splendor</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Models Shown</div>
+                <div id="twoWModelCount" class="fs-5 fw-bold">10 / 10</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card shadow-sm kpi-card">
+              <div class="card-body p-3">
+                <div class="text-body-secondary small mb-1">Top Brand (Count)</div>
+                <div class="fs-5 fw-bold text-truncate" title="TVS Motor (3 of Top 10)">TVS Motor (3 / 10)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="card shadow-sm table-card">
+          <div class="card-header bg-white py-3 px-3 px-sm-4 border-bottom">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-5 col-lg-6">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-body-tertiary" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                      <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="search"
+                    id="twoWGlobalSearch"
+                    class="form-control"
+                    placeholder="Search across all columns..."
+                    aria-label="Search 2-wheelers across all columns"
+                  >
+                </div>
+              </div>
+              <div class="col-12 col-md-7 col-lg-6 d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                <span class="text-body-secondary small table-responsive-hint me-auto me-md-0">
+                  Swipe table horizontally &rarr;
+                </span>
+                <span id="twoWResultsBadge" class="badge text-bg-light border">10 results</span>
+                <button id="twoWClearFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                  Clear filters
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="twoWheelersTable">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" class="sortable-th col-rank" data-sort="rank" aria-sort="ascending" tabindex="0">
+                    Rank<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-model" data-sort="model" aria-sort="none" tabindex="0">
+                    Model<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-brand" data-sort="brand" aria-sort="none" tabindex="0">
+                    Brand<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-segment" data-sort="segment" aria-sort="none" tabindex="0">
+                    Segment<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-engine" data-sort="engineCc" aria-sort="none" tabindex="0">
+                    Engine / Fuel<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-price" data-sort="basePrice" aria-sort="none" tabindex="0">
+                    Price (Ex-Showroom)<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                  <th scope="col" class="sortable-th col-sales text-end" data-sort="sales" aria-sort="none" tabindex="0">
+                    FY 2025 Units<span class="sort-indicator" aria-hidden="true"><svg class="sort-up" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 0L9 6H0L4.5 0Z"/></svg><svg class="sort-down" width="9" height="6" viewBox="0 0 9 6" fill="currentColor"><path d="M4.5 6L0 0H9L4.5 6Z"/></svg></span>
+                  </th>
+                </tr>
+                <tr class="filter-row">
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="rank" placeholder="Filter..." aria-label="Filter 2-wheelers by rank">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="model" placeholder="Search model..." aria-label="Filter 2-wheelers by model">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="brand" placeholder="Search brand..." aria-label="Filter 2-wheelers by brand">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="segment" placeholder="Search segment..." aria-label="Filter 2-wheelers by segment">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="engineFuel" placeholder="125 cc, Petrol..." aria-label="Filter 2-wheelers by engine or fuel">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="priceText" placeholder="Search price..." aria-label="Filter 2-wheelers by price">
+                  </th>
+                  <th>
+                    <input type="search" class="form-control form-control-sm filter-input" data-filter="sales" placeholder="Filter units..." aria-label="Filter 2-wheelers by units sold">
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="twoWheelersTableBody"></tbody>
+              <tfoot class="table-light">
+                <tr>
+                  <td colspan="6" class="small text-body-secondary">
+                    Total units for displayed models
+                  </td>
+                  <td id="twoWTableTotalUnits" class="text-end fw-bold">1,33,28,817</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <footer class="text-start text-body-secondary small mt-4 pb-2">
+          Prices are approximate pan-India ex-showroom ranges; sales reflect FY 2025 domestic wholesale figures (RushLane / industry reports).
+        </footer>
+      </section>
     </main>
   </div>
 
@@ -406,6 +648,7 @@
   <script>
     (() => {
       const STORAGE_KEY = 'india_auto_insights_user';
+      const ACTIVE_TAB_KEY = 'india_auto_insights_tab';
       const ALLOWED_USERS = window.ALLOWED_USERS || {};
 
       const CARS_DATA = [
@@ -421,28 +664,32 @@
         { rank: 10, model: 'Tata Punch', brand: 'Tata', segment: 'Micro SUV', fuel: 'Petrol, CNG, EV', basePrice: 6.00, priceText: '₹6.00L – ₹10.20L', sales: 173502 }
       ];
 
+      const TWO_WHEELERS_DATA = [
+        { rank: 1, model: 'Hero Splendor', brand: 'Hero MotoCorp', segment: 'Commuter Bike', engineCc: 97.2, engineFuel: '97.2 cc · Petrol', basePrice: 78926, priceText: '₹78.9K – ₹85.5K', sales: 3398449 },
+        { rank: 2, model: 'Honda Activa', brand: 'Honda', segment: 'Family Scooter', engineCc: 109.5, engineFuel: '109.5 – 124 cc · Petrol', basePrice: 78000, priceText: '₹78.0K – ₹95.0K', sales: 2520520 },
+        { rank: 3, model: 'Honda Shine', brand: 'Honda', segment: 'Commuter Bike', engineCc: 123.9, engineFuel: '99 – 123.9 cc · Petrol', basePrice: 66900, priceText: '₹66.9K – ₹89.2K', sales: 1891399 },
+        { rank: 4, model: 'Bajaj Pulsar', brand: 'Bajaj Auto', segment: 'Sporty Bike', engineCc: 124.4, engineFuel: '124.4 – 249 cc · Petrol', basePrice: 91716, priceText: '₹91.7K – ₹1.85L', sales: 1325816 },
+        { rank: 5, model: 'TVS Jupiter', brand: 'TVS Motor', segment: 'Family Scooter', engineCc: 113.3, engineFuel: '113.3 – 124.8 cc · Petrol', basePrice: 75250, priceText: '₹75.3K – ₹93.8K', sales: 1107285 },
+        { rank: 6, model: 'Hero HF Deluxe', brand: 'Hero MotoCorp', segment: 'Commuter Bike', engineCc: 97.2, engineFuel: '97.2 cc · Petrol', basePrice: 59477, priceText: '₹59.5K – ₹72.6K', sales: 971119 },
+        { rank: 7, model: 'Suzuki Access 125', brand: 'Suzuki', segment: '125cc Scooter', engineCc: 124, engineFuel: '124 cc · Petrol', basePrice: 81700, priceText: '₹81.7K – ₹93.3K', sales: 727458 },
+        { rank: 8, model: 'TVS XL100', brand: 'TVS Motor', segment: 'Utility Moped', engineCc: 99.7, engineFuel: '99.7 cc · Petrol', basePrice: 47900, priceText: '₹47.9K – ₹62.2K', sales: 501813 },
+        { rank: 9, model: 'TVS Apache', brand: 'TVS Motor', segment: 'Performance Bike', engineCc: 159.7, engineFuel: '159.7 – 312 cc · Petrol', basePrice: 119420, priceText: '₹1.19L – ₹2.72L', sales: 446218 },
+        { rank: 10, model: 'Bajaj Platina', brand: 'Bajaj Auto', segment: 'Commuter Bike', engineCc: 102, engineFuel: '102 – 115.5 cc · Petrol', basePrice: 68800, priceText: '₹68.8K – ₹76.8K', sales: 438740 }
+      ];
+
       const SEGMENT_BADGE_MAP = {
         'Compact Sedan': 'bg-info-subtle text-info-emphasis border-info-subtle',
         'Mid-size SUV': 'bg-primary-subtle text-primary-emphasis border-primary-subtle',
         'Compact SUV': 'bg-success-subtle text-success-emphasis border-success-subtle',
         'Micro SUV': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
         'Hatchback': 'bg-secondary-subtle text-secondary-emphasis border-secondary-subtle',
-        'MUV / MPV': 'bg-dark-subtle text-dark-emphasis border-dark-subtle'
-      };
-
-      const state = {
-        sortKey: 'rank',
-        sortDir: 'asc',
-        globalQuery: '',
-        columnFilters: {
-          rank: '',
-          model: '',
-          brand: '',
-          segment: '',
-          fuel: '',
-          priceText: '',
-          sales: ''
-        }
+        'MUV / MPV': 'bg-dark-subtle text-dark-emphasis border-dark-subtle',
+        'Commuter Bike': 'bg-primary-subtle text-primary-emphasis border-primary-subtle',
+        'Family Scooter': 'bg-success-subtle text-success-emphasis border-success-subtle',
+        'Sporty Bike': 'bg-danger-subtle text-danger-emphasis border-danger-subtle',
+        '125cc Scooter': 'bg-info-subtle text-info-emphasis border-info-subtle',
+        'Utility Moped': 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
+        'Performance Bike': 'bg-dark-subtle text-dark-emphasis border-dark-subtle'
       };
 
       const loginView = document.getElementById('loginView');
@@ -455,19 +702,16 @@
       const rememberMeCheck = document.getElementById('rememberMeCheck');
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
       const navbarToggler = document.getElementById('navbarToggler');
+      const navbarActions = document.getElementById('navbarActions');
+      const navbarVehicleSwitcher = document.getElementById('navbarVehicleSwitcher');
       const navbarUserActions = document.getElementById('navbarUserActions');
       const signedInUserEl = document.getElementById('signedInUser');
       const signOutBtn = document.getElementById('signOutBtn');
+      const switcherButtons = document.querySelectorAll('.switcher-btn');
+      const carsSection = document.getElementById('carsSection');
+      const twoWheelersSection = document.getElementById('twoWheelersSection');
 
-      const globalSearch = document.getElementById('globalSearch');
-      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
-      const resultsBadge = document.getElementById('resultsBadge');
-      const kpiTotalUnits = document.getElementById('kpiTotalUnits');
-      const kpiModelCount = document.getElementById('kpiModelCount');
-      const tableTotalUnits = document.getElementById('tableTotalUnits');
-      const tableBody = document.getElementById('carsTableBody');
-      const sortableHeaders = document.querySelectorAll('.sortable-th');
-      const filterInputs = document.querySelectorAll('.filter-input');
+      let activeCategory = sessionStorage.getItem(ACTIVE_TAB_KEY) === 'twoWheelers' ? 'twoWheelers' : 'cars';
 
       const formatINRNumber = (num) => new Intl.NumberFormat('en-IN').format(num);
 
@@ -478,6 +722,270 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+
+      function initVehicleTable({
+        data,
+        tableId,
+        tbodyId,
+        globalSearchId,
+        clearFiltersBtnId,
+        resultsBadgeId,
+        kpiTotalUnitsId,
+        kpiModelCountId,
+        tableTotalUnitsId,
+        detailField,
+        emptyLabel
+      }) {
+        const tableEl = document.getElementById(tableId);
+        const tableBody = document.getElementById(tbodyId);
+        const globalSearch = document.getElementById(globalSearchId);
+        const clearFiltersBtn = document.getElementById(clearFiltersBtnId);
+        const resultsBadge = document.getElementById(resultsBadgeId);
+        const kpiTotalUnits = document.getElementById(kpiTotalUnitsId);
+        const kpiModelCount = document.getElementById(kpiModelCountId);
+        const tableTotalUnits = document.getElementById(tableTotalUnitsId);
+        const sortableHeaders = tableEl.querySelectorAll('.sortable-th');
+        const filterInputs = tableEl.querySelectorAll('.filter-input');
+
+        const state = {
+          sortKey: 'rank',
+          sortDir: 'asc',
+          globalQuery: '',
+          columnFilters: {
+            rank: '',
+            model: '',
+            brand: '',
+            segment: '',
+            [detailField]: '',
+            priceText: '',
+            sales: ''
+          }
+        };
+
+        function getFilteredAndSortedRows() {
+          const globalTerm = state.globalQuery.trim().toLowerCase();
+
+          const filtered = data.filter((item) => {
+            if (globalTerm) {
+              const haystack = [
+                item.rank,
+                item.model,
+                item.brand,
+                item.segment,
+                item[detailField],
+                item.priceText,
+                item.sales,
+                formatINRNumber(item.sales)
+              ]
+                .join(' ')
+                .toLowerCase();
+              if (!haystack.includes(globalTerm)) {
+                return false;
+              }
+            }
+
+            for (const [key, rawQuery] of Object.entries(state.columnFilters)) {
+              const query = rawQuery.trim().toLowerCase();
+              if (!query) continue;
+
+              if (key === 'sales') {
+                const rawSales = String(item.sales);
+                const formattedSales = formatINRNumber(item.sales).toLowerCase();
+                const normalizedQuery = query.replace(/,/g, '');
+                if (!rawSales.includes(normalizedQuery) && !formattedSales.includes(query)) {
+                  return false;
+                }
+              } else {
+                const value = String(item[key]).toLowerCase();
+                if (!value.includes(query)) {
+                  return false;
+                }
+              }
+            }
+
+            return true;
+          });
+
+          const { sortKey, sortDir } = state;
+          const multiplier = sortDir === 'asc' ? 1 : -1;
+
+          filtered.sort((a, b) => {
+            const valA = a[sortKey];
+            const valB = b[sortKey];
+
+            if (typeof valA === 'number' && typeof valB === 'number') {
+              return (valA - valB) * multiplier;
+            }
+            return String(valA).localeCompare(String(valB), 'en', { sensitivity: 'base' }) * multiplier;
+          });
+
+          return filtered;
+        }
+
+        function updateSortHeaderUI() {
+          sortableHeaders.forEach((th) => {
+            if (th.dataset.sort === state.sortKey) {
+              th.setAttribute('aria-sort', state.sortDir === 'asc' ? 'ascending' : 'descending');
+            } else {
+              th.setAttribute('aria-sort', 'none');
+            }
+          });
+        }
+
+        function renderTable() {
+          updateSortHeaderUI();
+          const rows = getFilteredAndSortedRows();
+          const totalUnits = rows.reduce((sum, item) => sum + item.sales, 0);
+
+          resultsBadge.textContent = `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`;
+          kpiTotalUnits.textContent = formatINRNumber(totalUnits);
+          kpiModelCount.textContent = `${rows.length} / ${data.length}`;
+          tableTotalUnits.textContent = formatINRNumber(totalUnits);
+
+          if (rows.length === 0) {
+            tableBody.innerHTML = `
+              <tr>
+                <td colspan="7" class="text-center py-5 text-body-secondary">
+                  <div class="fw-semibold mb-1">No matching ${escapeHtml(emptyLabel)} found</div>
+                  <div class="small mb-3">Try adjusting or clearing your column or global search filters.</div>
+                  <button type="button" class="btn btn-sm btn-outline-primary empty-reset-btn">Clear all filters</button>
+                </td>
+              </tr>
+            `;
+            const emptyResetBtn = tableBody.querySelector('.empty-reset-btn');
+            if (emptyResetBtn) {
+              emptyResetBtn.addEventListener('click', clearAllFilters);
+            }
+            return;
+          }
+
+          tableBody.innerHTML = rows
+            .map((item) => {
+              const badgeClass = SEGMENT_BADGE_MAP[item.segment] || 'bg-light text-dark border-secondary-subtle';
+              return `
+                <tr>
+                  <td class="fw-semibold text-body-secondary">#${item.rank}</td>
+                  <td class="fw-semibold">${escapeHtml(item.model)}</td>
+                  <td>${escapeHtml(item.brand)}</td>
+                  <td><span class="badge border fw-medium ${badgeClass}">${escapeHtml(item.segment)}</span></td>
+                  <td class="small">${escapeHtml(item[detailField])}</td>
+                  <td class="text-nowrap">${escapeHtml(item.priceText)}</td>
+                  <td class="text-end fw-semibold text-nowrap">${formatINRNumber(item.sales)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
+
+        function clearAllFilters() {
+          state.globalQuery = '';
+          globalSearch.value = '';
+          filterInputs.forEach((input) => {
+            input.value = '';
+            state.columnFilters[input.dataset.filter] = '';
+          });
+          renderTable();
+        }
+
+        function handleSort(key) {
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = key === 'sales' ? 'desc' : 'asc';
+          }
+          renderTable();
+        }
+
+        globalSearch.addEventListener('input', (event) => {
+          state.globalQuery = event.target.value;
+          renderTable();
+        });
+
+        filterInputs.forEach((input) => {
+          input.addEventListener('input', (event) => {
+            const key = event.target.dataset.filter;
+            state.columnFilters[key] = event.target.value;
+            renderTable();
+          });
+        });
+
+        clearFiltersBtn.addEventListener('click', clearAllFilters);
+
+        sortableHeaders.forEach((th) => {
+          th.addEventListener('click', () => handleSort(th.dataset.sort));
+          th.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              handleSort(th.dataset.sort);
+            }
+          });
+        });
+
+        return { renderTable, clearAllFilters };
+      }
+
+      const carsTableController = initVehicleTable({
+        data: CARS_DATA,
+        tableId: 'carsTable',
+        tbodyId: 'carsTableBody',
+        globalSearchId: 'globalSearch',
+        clearFiltersBtnId: 'clearFiltersBtn',
+        resultsBadgeId: 'resultsBadge',
+        kpiTotalUnitsId: 'kpiTotalUnits',
+        kpiModelCountId: 'kpiModelCount',
+        tableTotalUnitsId: 'tableTotalUnits',
+        detailField: 'fuel',
+        emptyLabel: 'cars'
+      });
+
+      const twoWheelersTableController = initVehicleTable({
+        data: TWO_WHEELERS_DATA,
+        tableId: 'twoWheelersTable',
+        tbodyId: 'twoWheelersTableBody',
+        globalSearchId: 'twoWGlobalSearch',
+        clearFiltersBtnId: 'twoWClearFiltersBtn',
+        resultsBadgeId: 'twoWResultsBadge',
+        kpiTotalUnitsId: 'twoWTotalUnits',
+        kpiModelCountId: 'twoWModelCount',
+        tableTotalUnitsId: 'twoWTableTotalUnits',
+        detailField: 'engineFuel',
+        emptyLabel: '2-wheelers'
+      });
+
+      function setActiveCategory(category, { persist = true, collapseMobileNav = false } = {}) {
+        activeCategory = category === 'twoWheelers' ? 'twoWheelers' : 'cars';
+        if (persist) {
+          sessionStorage.setItem(ACTIVE_TAB_KEY, activeCategory);
+        }
+
+        const isCars = activeCategory === 'cars';
+        carsSection.classList.toggle('d-none', !isCars);
+        twoWheelersSection.classList.toggle('d-none', isCars);
+
+        switcherButtons.forEach((btn) => {
+          const isActive = btn.dataset.category === activeCategory;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        document.title = isCars
+          ? 'India Auto Insights — Top Selling Cars'
+          : 'India Auto Insights — Top Selling 2-Wheelers';
+
+        if (collapseMobileNav && window.bootstrap && navbarActions.classList.contains('show')) {
+          const instance = window.bootstrap.Collapse.getInstance(navbarActions);
+          if (instance) {
+            instance.hide();
+          }
+        }
+      }
+
+      switcherButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveCategory(btn.dataset.category, { collapseMobileNav: true });
+        });
+      });
 
       const EYE_ICON_PATH = `
         <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
@@ -490,21 +998,24 @@
 
       function showDashboard(username) {
         signedInUserEl.textContent = username;
-        document.title = 'India Auto Insights — Top Selling Cars';
         loginErrorAlert.classList.add('d-none');
         navbarToggler.classList.remove('d-none');
+        navbarVehicleSwitcher.classList.remove('d-none');
         navbarUserActions.classList.remove('d-none');
         navbarUserActions.classList.add('d-flex');
         loginView.classList.remove('d-flex');
         loginView.classList.add('d-none');
         dashboardView.classList.remove('d-none');
         dashboardView.classList.add('d-flex');
-        renderTable();
+        carsTableController.renderTable();
+        twoWheelersTableController.renderTable();
+        setActiveCategory(activeCategory, { persist: false });
       }
 
       function showLogin() {
         document.title = 'India Auto Insights — Sign In';
         navbarToggler.classList.add('d-none');
+        navbarVehicleSwitcher.classList.add('d-none');
         navbarUserActions.classList.remove('d-flex');
         navbarUserActions.classList.add('d-none');
         dashboardView.classList.remove('d-flex');
@@ -517,141 +1028,6 @@
         togglePasswordBtn.setAttribute('aria-label', 'Show password');
         loginErrorAlert.classList.add('d-none');
         loginForm.classList.remove('was-validated');
-      }
-
-      function getFilteredAndSortedCars() {
-        const globalTerm = state.globalQuery.trim().toLowerCase();
-
-        const filtered = CARS_DATA.filter((car) => {
-          if (globalTerm) {
-            const haystack = [
-              car.rank,
-              car.model,
-              car.brand,
-              car.segment,
-              car.fuel,
-              car.priceText,
-              car.sales,
-              formatINRNumber(car.sales)
-            ]
-              .join(' ')
-              .toLowerCase();
-            if (!haystack.includes(globalTerm)) {
-              return false;
-            }
-          }
-
-          for (const [key, rawQuery] of Object.entries(state.columnFilters)) {
-            const query = rawQuery.trim().toLowerCase();
-            if (!query) continue;
-
-            if (key === 'sales') {
-              const rawSales = String(car.sales);
-              const formattedSales = formatINRNumber(car.sales).toLowerCase();
-              const normalizedQuery = query.replace(/,/g, '');
-              if (!rawSales.includes(normalizedQuery) && !formattedSales.includes(query)) {
-                return false;
-              }
-            } else {
-              const value = String(car[key]).toLowerCase();
-              if (!value.includes(query)) {
-                return false;
-              }
-            }
-          }
-
-          return true;
-        });
-
-        const { sortKey, sortDir } = state;
-        const multiplier = sortDir === 'asc' ? 1 : -1;
-
-        filtered.sort((a, b) => {
-          const valA = a[sortKey];
-          const valB = b[sortKey];
-
-          if (typeof valA === 'number' && typeof valB === 'number') {
-            return (valA - valB) * multiplier;
-          }
-          return String(valA).localeCompare(String(valB), 'en', { sensitivity: 'base' }) * multiplier;
-        });
-
-        return filtered;
-      }
-
-      function updateSortHeaderUI() {
-        sortableHeaders.forEach((th) => {
-          if (th.dataset.sort === state.sortKey) {
-            th.setAttribute('aria-sort', state.sortDir === 'asc' ? 'ascending' : 'descending');
-          } else {
-            th.setAttribute('aria-sort', 'none');
-          }
-        });
-      }
-
-      function renderTable() {
-        updateSortHeaderUI();
-        const rows = getFilteredAndSortedCars();
-        const totalUnits = rows.reduce((sum, car) => sum + car.sales, 0);
-
-        resultsBadge.textContent = `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`;
-        kpiTotalUnits.textContent = formatINRNumber(totalUnits);
-        kpiModelCount.textContent = `${rows.length} / ${CARS_DATA.length}`;
-        tableTotalUnits.textContent = formatINRNumber(totalUnits);
-
-        if (rows.length === 0) {
-          tableBody.innerHTML = `
-            <tr>
-              <td colspan="7" class="text-center py-5 text-body-secondary">
-                <div class="fw-semibold mb-1">No matching cars found</div>
-                <div class="small mb-3">Try adjusting or clearing your column or global search filters.</div>
-                <button type="button" class="btn btn-sm btn-outline-primary" id="emptyResetBtn">Clear all filters</button>
-              </td>
-            </tr>
-          `;
-          const emptyResetBtn = document.getElementById('emptyResetBtn');
-          if (emptyResetBtn) {
-            emptyResetBtn.addEventListener('click', clearAllFilters);
-          }
-          return;
-        }
-
-        tableBody.innerHTML = rows
-          .map((car) => {
-            const badgeClass = SEGMENT_BADGE_MAP[car.segment] || 'bg-light text-dark border-secondary-subtle';
-            return `
-              <tr>
-                <td class="fw-semibold text-body-secondary">#${car.rank}</td>
-                <td class="fw-semibold">${escapeHtml(car.model)}</td>
-                <td>${escapeHtml(car.brand)}</td>
-                <td><span class="badge border fw-medium ${badgeClass}">${escapeHtml(car.segment)}</span></td>
-                <td class="small">${escapeHtml(car.fuel)}</td>
-                <td class="text-nowrap">${escapeHtml(car.priceText)}</td>
-                <td class="text-end fw-semibold text-nowrap">${formatINRNumber(car.sales)}</td>
-              </tr>
-            `;
-          })
-          .join('');
-      }
-
-      function clearAllFilters() {
-        state.globalQuery = '';
-        globalSearch.value = '';
-        filterInputs.forEach((input) => {
-          input.value = '';
-          state.columnFilters[input.dataset.filter] = '';
-        });
-        renderTable();
-      }
-
-      function handleSort(key) {
-        if (state.sortKey === key) {
-          state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
-        } else {
-          state.sortKey = key;
-          state.sortDir = key === 'sales' ? 'desc' : 'asc';
-        }
-        renderTable();
       }
 
       togglePasswordBtn.addEventListener('click', () => {
@@ -792,33 +1168,11 @@
       signOutBtn.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY);
         sessionStorage.removeItem(STORAGE_KEY);
-        clearAllFilters();
+        sessionStorage.removeItem(ACTIVE_TAB_KEY);
+        activeCategory = 'cars';
+        carsTableController.clearAllFilters();
+        twoWheelersTableController.clearAllFilters();
         showLogin();
-      });
-
-      globalSearch.addEventListener('input', (event) => {
-        state.globalQuery = event.target.value;
-        renderTable();
-      });
-
-      filterInputs.forEach((input) => {
-        input.addEventListener('input', (event) => {
-          const key = event.target.dataset.filter;
-          state.columnFilters[key] = event.target.value;
-          renderTable();
-        });
-      });
-
-      clearFiltersBtn.addEventListener('click', clearAllFilters);
-
-      sortableHeaders.forEach((th) => {
-        th.addEventListener('click', () => handleSort(th.dataset.sort));
-        th.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            handleSort(th.dataset.sort);
-          }
-        });
       });
 
       const savedUser = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
