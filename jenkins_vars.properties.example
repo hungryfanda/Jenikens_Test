@@ -1,0 +1,6 @@
+# Copy this file to jenkins_vars.properties and fill in your local values.
+# jenkins_vars.properties is listed in .gitignore so secrets are not committed.
+JENKINS_URL=http://localhost:8080
+JENKINS_JOB=Jenkins_Test
+JENKINS_USER=your-username
+JENKINS_TOKEN=your-api-token
